@@ -178,6 +178,16 @@ Stress and performance tests were executed using **Autocannon** from an external
 
 ---
 
+## 🗺️ Production Readiness Checklist
+
+Current status: **v1.0.0 — Lab-Validated Release** (tested up to 748.4 avg RPS / 1,114 peak RPS with 0 errors in Proxmox LXC).
+
+- [x] **Phase 1 — Core Gateway & Security:** JWT authentication middleware, Redis signature validation cache, distributed rate limiting (`rate-limit-redis`), reverse proxy with exponential backoff, and `/health` checks.
+- [x] **Phase 2 — Containerization & Lab Benchmarking:** Multi-core PM2 cluster inside Docker Compose and stress testing with Autocannon on Proxmox LXC.
+- [ ] **Phase 3 — Observability & Distributed Tracing:** Expose Prometheus `/metrics` endpoint (latency histograms, upstream error rates, Redis cache hit ratio) and propagate `X-Request-ID` / OpenTelemetry trace headers across microservices.
+- [ ] **Phase 4 — Edge Hardening & TLS:** Terminate TLS 1.3 (or integrate automatic ACME/Certbot), enforce strict payload size limits, add circuit-breaker pattern for failing upstream services, and support JWKS key rotation.
+- [ ] **Phase 5 — CI/CD & High Availability:** Automated GitHub Actions pipeline (lint, unit/integration tests, container vulnerability scan) and stateless multi-replica deployment behind a load balancer with Redis Sentinel/Cluster.
+
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome. Open an issue or submit a pull request.
