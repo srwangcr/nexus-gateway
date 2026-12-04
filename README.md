@@ -1,4 +1,4 @@
-# 🚀 Nexus Gateway (English)
+# 🚀 Nexus Gateway
 
 > High-performance API Gateway with rate limiting, authentication, and reverse proxy.
 
